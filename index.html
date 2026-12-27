@@ -83,7 +83,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-sh
 }
 .sp{flex:1}.dot{width:10px;height:10px;border-radius:50%;background:var(--bad)}.dot.on{background:var(--pri)}
 .pill{background:var(--bad);color:#fff;border-radius:99px;padding:2px 8px;font-size:12px}
-.pos{display:grid;grid-template-columns:1fr 390px;gap:10px;padding:10px}@media(max-width:860px){.pos{grid-template-columns:1fr}}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px);gap:10px;padding:10px}.pos>*{min-width:0}@media(max-width:860px){.pos{grid-template-columns:minmax(0,1fr)}}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chips button{white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
 .it{display:flex;flex-direction:column;justify-content:space-between;gap:4px;text-align:right;min-height:86px}.it.z{opacity:.55}
@@ -324,7 +324,10 @@ async function out(){
 
 async function afterLogin(uid){
   const client = initClient();
-  const {data: prof, error} = await client.from('profiles').select('*').eq('id', uid).maybeSingle();
+  let {data: prof, error} = await client.from('profiles').select('*').eq('id', uid).maybeSingle();
+  // no network: reuse this user's last profile (the server still enforces permissions)
+  if(error && !error.code && ls('prof')?.id === uid){ prof = ls('prof'); error = null; }
+  if(prof) ls('prof', prof);
   if(error){ renderLogin(); showDiag('خطأ في قراءة profiles: ' + error.message); return; }
   if(!prof){ renderLogin(); showDiag('الحساب غير مضاف في جدول profiles.'); return; }
   if(!prof.active){ await client.auth.signOut(); renderLogin(); showDiag('الحساب موقوف.'); return; }
