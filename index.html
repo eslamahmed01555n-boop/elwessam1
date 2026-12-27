@@ -129,6 +129,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-sh
   display:none;
 }
 #rcpt{display:none}
+.cartfab{display:none}
+@media(max-width:640px){
+  body{overflow-wrap:anywhere}
+  .wm-layer{display:none}
+  .bar{flex-wrap:nowrap;overflow-x:auto;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+  .bar>*{flex:none;white-space:nowrap}.bar .sp,.bar small,.bar .badge{display:none}
+  button{min-height:44px;overflow-wrap:normal}
+  input,select,textarea{font-size:16px}
+  .pos,.wrap{padding:6px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{overflow-x:auto}
+  .login-box{margin:16px auto}
+  .cartfab{display:block;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6}
+  .pos{padding-bottom:76px}
+}
 @media print{
   body>*:not(#rcpt){display:none!important}
   #rcpt{display:block;width:72mm;font-size:12px;color:#000;background:#fff}
@@ -562,7 +577,10 @@ function render(){
     pos: posV, drawer: drawerV, inv: invV, count: countV, stock: stockV,
     transfers: transfersV, workers: workersV, live: liveV, month: monthV, analytics: analyticsV
   };
+  // keep the sideways scroll of the tab bar and category row across redraws
+  const keep = ['.bar','.chips'].map(q => [q, $(q)?.scrollLeft || 0]);
   $('#app').innerHTML = barV() + (map[S.tab] || posV)();
+  keep.forEach(([q, x]) => { const el = $(q); if(el) el.scrollLeft = x; });
 }
 
 function barV(){
@@ -613,7 +631,7 @@ const posGridHtml = () => S.items
 
 function posV(){
   const t = cartTotal(), rem = Math.round((t - paidSum()) * 100) / 100;
-  return `<div class="pos">
+  return `${S.cart.length ? `<button class="cartfab a" onclick="document.querySelector('.pos>.card').scrollIntoView({behavior:'smooth'})">السلة (${S.cart.length}) · ${n(t)}</button>` : ''}<div class="pos">
     <div>
       ${!S.shift ? `<div class="card" style="border-color:var(--bad)"><b>تنبيه:</b> لا توجد وردية مفتوحة حالياً. اضغط "فتح وردية" قبل البيع.</div>` : ''}
       <div class="chips">
