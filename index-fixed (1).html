@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الوسام أوتو تايرز · ELWESSAM AUTO TIRS</title>
+<style>
+:root{
+  --bg:#081224;
+  --navy-deep:#050b17;
+  --navy-mid:#0d1f3c;
+  --card:#101c33;
+  --tx:#edf2f7;
+  --mut:#9fb0c7;
+  --pri:#10b981;
+  --pri-dark:#059669;
+  --bad:#ef4444;
+  --warn:#f59e0b;
+  --bd:rgba(148,163,184,.22);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(29,78,216,.24), transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(16,185,129,.12), transparent 42%),
+    linear-gradient(160deg, var(--navy-deep) 0%, var(--bg) 52%, var(--navy-mid) 100%);
+  color:var(--tx);
+  font:15px system-ui,"Segoe UI",Tahoma,sans-serif;
+  position:relative;
+  overflow-x:hidden;
+}
+.wm-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  align-items:center;
+  justify-items:center;
+  gap:24px;
+  padding:24px;
+  opacity:.055;
+  transform:rotate(-22deg) scale(1.15);
+  user-select:none;
+}
+.wm-word{
+  font-size:clamp(20px, 3.1vw, 40px);
+  font-weight:900;
+  letter-spacing:3px;
+  color:#c7daf5;
+  white-space:nowrap;
+  text-transform:uppercase;
+}
+#app, #rcpt{
+  position:relative;
+  z-index:1;
+}
+button{
+  font:inherit;padding:8px 12px;min-height:40px;
+  border:1px solid var(--bd);border-radius:8px;
+  background:rgba(16,28,51,.9);color:var(--tx);cursor:pointer;
+  transition:transform .12s ease, background .15s ease, border-color .15s ease;
+}
+button:hover{border-color:rgba(148,163,184,.45)}
+button:active{transform:scale(.98)}
+button.a,.go{background:linear-gradient(135deg, var(--pri), var(--pri-dark));color:#fff;border-color:transparent;font-weight:600}
+button.warn{background:var(--warn);color:#111827;border-color:var(--warn);font-weight:600}
+button.bad{background:var(--bad);color:#fff;border-color:var(--bad);font-weight:600}
+.go{width:100%;margin-top:8px}.go:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{
+  font:inherit;padding:9px 11px;border:1px solid var(--bd);border-radius:8px;
+  background:rgba(7,15,30,.85);color:var(--tx);width:100%;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.18)}
+.bar{
+  display:flex;gap:6px;align-items:center;flex-wrap:wrap;
+  padding:8px 10px;background:rgba(9,19,38,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;
+}
+.sp{flex:1}.dot{width:10px;height:10px;border-radius:50%;background:var(--bad)}.dot.on{background:var(--pri)}
+.pill{background:var(--bad);color:#fff;border-radius:99px;padding:2px 8px;font-size:12px}
+.pos{display:grid;grid-template-columns:1fr 390px;gap:10px;padding:10px}@media(max-width:860px){.pos{grid-template-columns:1fr}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chips button{white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.it{display:flex;flex-direction:column;justify-content:space-between;gap:4px;text-align:right;min-height:86px}.it.z{opacity:.55}
+.card{
+  background:rgba(16,28,51,.88);backdrop-filter:blur(6px);
+  border:1px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0;
+  box-shadow:0 10px 25px rgba(0,0,0,.28);
+}
+.r{display:flex;gap:6px;align-items:center;margin:5px 0;flex-wrap:wrap}.r input,.r select{flex:1;min-width:110px}.r b:first-child{flex:1}
+.ln{border-bottom:1px solid var(--bd);padding:6px 0}.x{color:#f87171}.ok{color:#34d399}.mut,small{color:var(--mut)}
+.row{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}.row span{flex:1}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.kp .card{margin:0}.kp b{font-size:20px;display:block}
+.frm{display:grid;gap:8px;margin-top:8px}.wrap{padding:10px;max-width:1040px;margin:auto}
+.mt{border-collapse:collapse;font-size:13px;white-space:nowrap;width:100%}.mt th,.mt td{border:1px solid var(--bd);padding:5px 8px;text-align:center}.mt .tot{font-weight:700;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--bd);background:rgba(255,255,255,.04)}
+.login-box{
+  max-width:430px;
+  margin:48px auto;
+  padding:20px;
+  border-radius:16px;
+  background:rgba(11,22,43,.92);
+  border:1px solid rgba(125,211,252,.25);
+  box-shadow:0 20px 45px rgba(0,0,0,.45);
+}
+.brand-banner{
+  text-align:center;
+  padding:12px 10px;
+  margin-bottom:12px;
+  border-radius:10px;
+  background:linear-gradient(135deg, rgba(15,37,78,.95), rgba(8,19,40,.95));
+  border:1px solid rgba(148,163,184,.25);
+}
+.brand-en{font-size:18px;font-weight:900;letter-spacing:2px;color:#e2e8f0}
+.brand-ar{font-size:15px;font-weight:700;color:#93c5fd;margin-top:2px}
+.diag-msg{
+  margin-top:10px;
+  padding:8px 10px;
+  border-radius:8px;
+  font-size:13px;
+  background:rgba(239,68,68,.14);
+  border:1px solid rgba(239,68,68,.4);
+  color:#fca5a5;
+  display:none;
+}
+#rcpt{display:none}
+@media print{
+  body>*:not(#rcpt){display:none!important}
+  #rcpt{display:block;width:72mm;font-size:12px;color:#000;background:#fff}
+  @page{size:80mm auto;margin:2mm}
+  #rcpt table{width:100%;border-collapse:collapse}
+  #rcpt th,#rcpt td{border-bottom:1px dashed #000;padding:3px 0;text-align:right}
+  #rcpt td:last-child,#rcpt th:last-child{text-align:left}
+  #rcpt .hdr{text-align:center;border-bottom:2px solid #000;padding-bottom:4px;margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<div class="wm-layer" aria-hidden="true">
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+  <div class="wm-word">ELWESSAM AUTO TIRS</div>
+</div>
+<div id="app"></div>
+<div id="rcpt"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const DEFAULT_SUPABASE_URL = 'https://owzeulgnzxwmozhbyynj.supabase.co';
+const DEFAULT_SUPABASE_KEY = 'sb_publishable_7WrOywIHP1smlRnyVJ-KYg_PliZIAXC';
+let SUPABASE_URL = localStorage.getItem('wisam_supabase_url') || DEFAULT_SUPABASE_URL;
+let SUPABASE_KEY = localStorage.getItem('wisam_supabase_key') || DEFAULT_SUPABASE_KEY;
+const APP_VER = 'v1.6 · 2026-12-16';
+
+const $ = s => document.querySelector(s);
+const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n = x => Number(x || 0).toLocaleString('en-US', {maximumFractionDigits: 2});
+const today = () => new Date().toLocaleDateString('en-CA', {timeZone: 'Africa/Cairo'});
+const ls = (k, v) => v === undefined ? JSON.parse(localStorage.getItem('wisam_' + k) || 'null') : localStorage.setItem('wisam_' + k, JSON.stringify(v));
+
+let sb = null;
+function initClient(){
+  if(sb) return sb;
+  if(!window.supabase || typeof window.supabase.createClient !== 'function'){
+    throw new Error('تعذر تحميل مكتبة Supabase من المتصفح.');
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  return sb;
+}
+
+function saveSupabaseConfig(){
+  const url = ($('#cfg_url')?.value || '').trim().replace(/\/$/, '');
+  const key = ($('#cfg_key')?.value || '').trim();
+  if(!/^https:\/\/[^\s]+$/.test(url)) return showDiag('رابط Supabase غير صحيح.');
+  if(!key) return showDiag('أدخل Publishable/Anon Key.');
+  localStorage.setItem('wisam_supabase_url', url);
+  localStorage.setItem('wisam_supabase_key', key);
+  SUPABASE_URL = url; SUPABASE_KEY = key; sb = null;
+  showDiag('تم حفظ الإعدادات. اضغط اختبار الاتصال.');
+}
+
+async function testSupabase(){
+  saveSupabaseConfig();
+  try{
+    const r = await fetch(SUPABASE_URL + '/auth/v1/settings', {
+      headers:{apikey:SUPABASE_KEY, Authorization:'Bearer '+SUPABASE_KEY}
+    });
+    if(r.ok) showDiag('تم الاتصال بـ Supabase بنجاح.');
+    else showDiag('استجاب النطاق برمز HTTP ' + r.status);
+  }catch(err){
+    showDiag('فشل الاتصال: ' + (err.message || err));
+  }
+}
+
+function showDiag(msg){
+  const el = $('#diag');
+  if(!el) return alert(msg);
+  el.style.display = 'block';
+  el.textContent = msg;
+}
+
+const BUCKETS = {
+  tires:'كاوتش', batteries:'بطاريات', fit_install:'حل وتركيب', scrap:'خردة',
+  exchange:'استبدال', angles:'زوايا', offer:'عرض', accessories:'كماليات',
+  price_gap:'فرق سعر', completion:'تكملة', other:'أخرى'
+};
+const PM = {cash:'كاش', visa:'فيزا', transfer:'تحويل', on_account:'على الحساب / فرع'};
+const PAY_LABELS = {daily:'يومي', weekly:'أسبوعي', monthly:'شهري'};
+const REASONS = ['خصم عميل', 'سعر المنافس', 'اتفاق مسبق', 'كشف / تربيط إضافي', 'أخرى'];
+const EXP_KINDS = {
+  expense:'مصروف بند', worker_daily:'يومية عامل', worker_payout:'قبض / مرتب عامل',
+  advance:'سلفة عامل', supplier:'مورد', deposit_in:'إيداع / وارد',
+  settlement_in:'تحصيل حساب', box_transfer:'نقل خزنة/درج', other:'أخرى'
+};
+
+let S = {
+  me: null, shift: null, cats: [], items: [], accounts: [], expCats: [], workers: [],
+  tab: 'pos', cat: '', q: '', cart: [], pays: [], isBranch: false, branchAccId: '',
+  live: null, invs: [], countRows: [], drawerMoves: [],
+  transfersBal: [], transferStmt: [], selectedAccId: '',
+  payrollRows: [], attendanceRows: [], attDate: today(), attMonth: today().slice(0,7),
+  analytics: {profit:[], dead:[], consumption:[]},
+  invFilter: {from: today(), to: today(), q: ''},
+  drawerKind: 'expense'
+};
+
+const mgr = () => ['manager','owner'].includes(S.me?.role);
+const own = () => S.me?.role === 'owner';
+const pending = () => (ls('q') || []).length + (ls('failed') || []).length;
+const lineAmt = l => Math.round(Number(l.qty || 0) * Number(l.sold_price || 0) * 100) / 100;
+const cartTotal = () => Math.round(S.cart.reduce((s, l) => s + lineAmt(l), 0) * 100) / 100;
+const paidSum = () => Math.round(S.pays.reduce((s, p) => s + Number(p.amount || 0), 0) * 100) / 100;
+
+function uuid(){
+  return crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random()*16|0; return (c==='x'?r:(r&3|8)).toString(16);
+  });
+}
+function nextSeq(){
+  let dev = localStorage.getItem('wisam_dev');
+  if(!dev){ dev = Math.random().toString(36).slice(2,6).toUpperCase(); localStorage.setItem('wisam_dev', dev); }
+  const seq = (Number(localStorage.getItem('wisam_seq') || '0') + 1);
+  localStorage.setItem('wisam_seq', String(seq));
+  return {dev, seq};
+}
+
+let liveTimer = null;
+
+async function boot(){
+  addEventListener('online', () => { syncQ(); render(); });
+  addEventListener('offline', () => render());
+  renderLogin();
+  try{
+    const client = initClient();
+    const {data:{session}, error} = await client.auth.getSession();
+    if(error){ showDiag('خطأ في الجلسة: ' + error.message); return; }
+    if(session?.user?.id) await afterLogin(session.user.id);
+  }catch(err){
+    showDiag(err.message || String(err));
+  }
+}
+
+function renderLogin(){
+  if(liveTimer){ clearInterval(liveTimer); liveTimer = null; }
+  $('#app').innerHTML = `<div class="wrap" style="max-width:440px">
+    <div class="login-box">
+      <div class="brand-banner">
+        <div class="brand-en">ELWESSAM AUTO TIRS</div>
+        <div class="brand-ar">الوسام أوتو تايرز · نظام المبيعات والإدارة</div>
+      </div>
+      <h3 style="margin:0 0 8px">تسجيل الدخول</h3>
+      <div class="frm">
+        <input id="em" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+        <input id="pw" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+        <details style="margin-top:4px"><summary class="mut">إعداد اتصال Supabase</summary>
+          <div class="frm">
+            <input id="cfg_url" type="url" value="${e(SUPABASE_URL)}" placeholder="Project URL">
+            <input id="cfg_key" type="text" value="${e(SUPABASE_KEY)}" placeholder="Publishable / Anon Key">
+            <div class="r"><button type="button" onclick="saveSupabaseConfig()">حفظ</button><button type="button" onclick="testSupabase()">اختبار</button></div>
+          </div>
+        </details>
+        <button id="loginBtn" class="go" onclick="doLogin()">دخول</button>
+      </div>
+      <div id="diag" class="diag-msg"></div>
+      <small class="mut" style="display:block;margin-top:10px">${APP_VER}</small>
+    </div>
+  </div>`;
+}
+
+async function doLogin(){
+  const btn = $('#loginBtn');
+  const em = ($('#em')?.value || '').trim();
+  const pw = $('#pw')?.value || '';
+  if(!em || !pw) return showDiag('أدخل البريد الإلكتروني وكلمة المرور.');
+  try{
+    if(btn){ btn.disabled = true; btn.textContent = 'جاري الدخول...'; }
+    const client = initClient();
+    const {data, error} = await client.auth.signInWithPassword({email: em, password: pw});
+    if(error) return showDiag('فشل الدخول: ' + error.message);
+    if(data?.user?.id) await afterLogin(data.user.id);
+  }catch(err){
+    showDiag(err.message || String(err));
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = 'دخول'; }
+  }
+}
+
+async function out(){
+  try{ if(sb) await sb.auth.signOut(); }catch(_){}
+  S.me = null; S.shift = null;
+  renderLogin();
+}
+
+async function afterLogin(uid){
+  const client = initClient();
+  const {data: prof, error} = await client.from('profiles').select('*').eq('id', uid).maybeSingle();
+  if(error){ renderLogin(); showDiag('خطأ في قراءة profiles: ' + error.message); return; }
+  if(!prof){ renderLogin(); showDiag('الحساب غير مضاف في جدول profiles.'); return; }
+  if(!prof.active){ await client.auth.signOut(); renderLogin(); showDiag('الحساب موقوف.'); return; }
+  S.me = prof;
+  await load();
+  await syncQ();
+  render();
+  if(!liveTimer){
+    liveTimer = setInterval(() => {
+      syncQ();
+      if(S.tab === 'live' && mgr()) liveLoad(true);
+    }, 20000);
+  }
+}
+
+async function load(){
+  const client = initClient();
+  try{
+    const [c1, c2, c3, c4, c5, sh] = await Promise.all([
+      client.from('categories').select('*').eq('active', true).order('sort_order'),
+      client.from('v_pos_items').select('*').order('button_order'),
+      client.from('transfer_accounts').select('*').eq('active', true).order('name'),
+      client.from('expense_categories').select('*').eq('active', true).order('name'),
+      client.from('v_workers_pos').select('*').order('name'),
+      client.from('shifts').select('*').eq('cashier_id', S.me.id).is('closed_at', null).order('opened_at', {ascending:false}).limit(1).maybeSingle()
+    ]);
+    if(c1.error) throw c1.error;
+    S.cats = c1.data || [];
+    S.items = c2.data || [];
+    S.accounts = c3.data || [];
+    S.expCats = c4.data || [];
+    S.workers = c5.data || [];
+    S.shift = sh.data || null;
+    if(!S.branchAccId){
+      const br = S.accounts.find(a => a.kind === 'branch');
+      if(br) S.branchAccId = br.id;
+    }
+    ls('cache', {cats:S.cats, items:S.items, accounts:S.accounts, expCats:S.expCats, workers:S.workers, shift:S.shift});
+  }catch(_){
+    const c = ls('cache') || {};
+    S.cats = c.cats || []; S.items = c.items || []; S.accounts = c.accounts || [];
+    S.expCats = c.expCats || []; S.workers = c.workers || []; S.shift = c.shift || null;
+  }
+}
+
+/* ---------- Cart & Payments (Demo UX + SQL Rules) ---------- */
+function addItemToCart(id){
+  const it = S.items.find(x => x.id === id);
+  if(!it) return;
+  let ex = !it.special && S.cart.find(x => x.item_id === id && Number(x.sold_price) === Number(it.base_price) && !x.price_reason);
+  if(ex){
+    ex.qty = Number(ex.qty) + 1;
+  } else {
+    let sold = Number(it.base_price);
+    let reason = '';
+    let relId = '';
+    if(it.special){
+      const p = prompt('أدخل المبلغ للبند الخاص (' + it.name + '):', sold || '');
+      if(p === null || p === '' || Number(p) < 0) return;
+      sold = Number(p);
+      reason = prompt('ملاحظة / سبب البند الخاص (إجباري):', '') || '';
+      if(!reason.trim()) return alert('ملاحظة البند الخاص إجبارية');
+      if(it.special === 'completion'){
+        relId = (prompt('أدخل UUID الفاتورة الأصلية لبند تكملة:', '') || '').trim();
+        if(!relId) return alert('رقم/UUID الفاتورة الأصلية مطلوب لبند تكملة');
+      }
+    }
+    S.cart.push({
+      item_id: it.id, name: it.name, bucket: it.bucket, special: it.special,
+      base_price: Number(it.base_price), sold_price: sold,
+      qty: 1, price_reason: reason, related_invoice_id: relId
+    });
+  }
+  syncDefaultPay();
+  render();
+}
+
+function stepQty(idx, delta){
+  const next = Math.round((Number(S.cart[idx].qty) + delta) * 1000) / 1000;
+  if(next <= 0) S.cart.splice(idx, 1);
+  else S.cart[idx].qty = next;
+  syncDefaultPay();
+  render();
+}
+
+function syncDefaultPay(){
+  const t = cartTotal();
+  if(S.isBranch){
+    S.pays = t > 0 ? [{method:'on_account', amount: t, transfer_account_id: S.branchAccId}] : [];
+    return;
+  }
+  if(!S.pays.length && t > 0){
+    S.pays = [{method:'cash', amount: t, transfer_account_id: ''}];
+  } else if(S.pays.length === 1){
+    S.pays[0].amount = t;
+  }
+}
+
+function addPayRow(method){
+  const rem = Math.max(0, Math.round((cartTotal() - paidSum()) * 100) / 100);
+  const acc = method === 'transfer'
+    ? (S.accounts.find(a => a.kind === 'wallet')?.id || '')
+    : (method === 'on_account' ? (S.accounts.find(a => a.kind === 'branch')?.id || '') : '');
+  S.pays.push({method, amount: rem, transfer_account_id: acc});
+  render();
+}
+
+function printReceipt(invPayload){
+  if(localStorage.noPrint) return;
+  const rowsHtml = (invPayload.lines || []).map(l => {
+    const it = S.items.find(x => x.id === l.item_id);
+    const amt = Number(l.qty) * Number(l.sold_price);
+    return `<tr><td>${e(it?.name || 'صنف')}<br><small>${n(l.qty)} × ${n(l.sold_price)}</small></td><td>${n(amt)}</td></tr>`;
+  }).join('');
+  const tot = (invPayload.lines || []).reduce((s,l)=>s + Number(l.qty)*Number(l.sold_price), 0);
+  $('#rcpt').innerHTML = `
+    <div class="hdr">
+      <div style="font-size:15px;font-weight:800">ELWESSAM AUTO TIRS</div>
+      <div style="font-size:13px;font-weight:700">الوسام أوتو تايرز</div>
+    </div>
+    <div><b>${e(invPayload.device_code)}-${e(invPayload.local_seq)}</b> · ${new Date().toLocaleString('ar-EG')}</div>
+    <table><thead><tr><th>الصنف</th><th>الإجمالي</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    <div style="margin-top:6px">
+      <div>الإجمالي: <b>${n(tot)}</b></div>
+      <div>${(invPayload.payments||[]).map(p=>(PM[p.method]||p.method)+': '+n(p.amount)).join(' · ')}</div>
+    </div>`;
+  window.print();
+}
+
+async function submitInvoice(){
+  if(!S.shift) return alert('افتح وردية أولاً');
+  if(!S.cart.length) return alert('السلة فارغة');
+  const t = cartTotal(), p = paidSum();
+  if(Math.abs(t - p) > 0.01) return alert(`المدفوع (${n(p)}) لا يساوي الإجمالي (${n(t)})`);
+  for(const l of S.cart){
+    if(Number(l.sold_price) < Number(l.base_price) && !l.price_reason){
+      return alert(`اختر سبب الخصم للصنف: ${l.name}`);
+    }
+    if(l.special && !l.price_reason){
+      return alert(`ملاحظة البند الخاص مطلوبة: ${l.name}`);
+    }
+    if(l.special === 'completion' && !l.related_invoice_id){
+      return alert('أدخل UUID الفاتورة الأصلية لبند تكملة');
+    }
+  }
+  for(const pay of S.pays){
+    if(['transfer','on_account'].includes(pay.method) && !pay.transfer_account_id){
+      return alert('اختر حساب التحويل أو الفرع');
+    }
+  }
+  const seqObj = nextSeq();
+  const payload = {
+    id: uuid(),
+    device_code: seqObj.dev,
+    local_seq: String(seqObj.seq),
+    client_created_at: new Date().toISOString(),
+    shift_id: S.shift.id,
+    kind: 'sale',
+    is_branch_transfer: !!S.isBranch,
+    note: S.isBranch ? 'تحويل للوسام' : null,
+    lines: S.cart.map(l => ({
+      item_id: l.item_id, qty: Number(l.qty), sold_price: Number(l.sold_price),
+      price_reason: l.price_reason || null,
+      related_invoice_id: l.related_invoice_id || null
+    })),
+    payments: S.pays.filter(x => Number(x.amount) > 0).map(x => ({
+      method: x.method, amount: Number(x.amount),
+      transfer_account_id: x.transfer_account_id || null
+    }))
+  };
+  const q = ls('q') || [];
+  q.push(payload);
+  ls('q', q);
+  printReceipt(payload);
+  S.cart.forEach(l => {
+    const it = S.items.find(x => x.id === l.item_id);
+    if(it?.is_stock) it.stock_qty = Number(it.stock_qty || 0) - Number(l.qty);
+  });
+  S.cart = []; S.pays = []; S.isBranch = false;
+  render();
+  await syncQ();
+  render();
+}
+
+let syncing = false;
+async function syncQ(){
+  if(syncing || !navigator.onLine) return;
+  syncing = true;
+  try{
+    const client = initClient();
+    const q = ls('q') || [];
+    while(q.length){
+      const {error} = await client.rpc('create_invoice', {p: q[0]});
+      if(error && (!error.code || error.code === 'PGRST301')) break;
+      if(error){
+        const f = ls('failed') || [];
+        f.push({p: q[0], err: error.message});
+        ls('failed', f);
+        alert('فاتورة مرفوضة: ' + error.message);
+      }
+      q.shift();
+      ls('q', q);
+    }
+    await load();
+  }catch(_){}
+  finally{ syncing = false; }
+}
+
+async function shiftBtn(){
+  if(!navigator.onLine) return alert('يلزم اتصال بالإنترنت لإدارة الوردية');
+  const client = initClient();
+  if(!S.shift){
+    const {error} = await client.rpc('open_shift', {p_opening: 0});
+    if(error) return alert(error.message);
+    await load(); render();
+  } else {
+    await syncQ();
+    if(pending()) return alert('توجد فواتير لم تُرفع بعد');
+    const act = prompt('إقفال أعمى · أدخل الكاش الفعلي في الدرج لتسليمه للخزنة:');
+    if(act === null || act === '') return;
+    const {error} = await client.rpc('close_shift', {p_shift: S.shift.id, p_actual: Number(act)});
+    if(error) return alert(error.message);
+    alert('تم إقفال الوردية وتسليم الكاش للخزنة');
+    await load(); render();
+  }
+}
+
+/* ---------- Navigation & Views ---------- */
+function render(){
+  if(!S.me) return;
+  const map = {
+    pos: posV, drawer: drawerV, inv: invV, count: countV, stock: stockV,
+    transfers: transfersV, workers: workersV, live: liveV, month: monthV, analytics: analyticsV
+  };
+  $('#app').innerHTML = barV() + (map[S.tab] || posV)();
+}
+
+function barV(){
+  return `<div class="bar">
+    <b>${e(S.me.full_name)}</b> <span class="badge">${e(S.me.role)}</span> <small class="mut">${APP_VER}</small>
+    <span class="dot ${navigator.onLine?'on':''}"></span>
+    ${pending() ? `<span class="pill">⏳ ${pending()}</span>` : ''}
+    <span class="sp"></span>
+    <button class="${S.tab==='pos'?'a':''}" onclick="go('pos')">بيع</button>
+    <button class="${S.tab==='drawer'?'a':''}" onclick="go('drawer')">الدرج</button>
+    <button class="${S.tab==='inv'?'a':''}" onclick="go('inv')">فواتير</button>
+    <button class="${S.tab==='count'?'a':''}" onclick="go('count')">جرد</button>
+    <button class="${S.tab==='stock'?'a':''}" onclick="go('stock')">المخزون</button>
+    ${mgr() ? `
+      <button class="${S.tab==='transfers'?'a':''}" onclick="go('transfers')">التحويلات</button>
+      <button class="${S.tab==='workers'?'a':''}" onclick="go('workers')">العمال والرواتب</button>
+      <button class="${S.tab==='live'?'a':''}" onclick="go('live')">متابعة</button>
+      <button class="${S.tab==='month'?'a':''}" onclick="go('month')">تقفيل</button>
+      <button class="${S.tab==='analytics'?'a':''}" onclick="go('analytics')">تحليلات</button>
+    ` : ''}
+    <button class="${S.shift?'warn':'a'}" onclick="shiftBtn()">${S.shift ? 'إقفال الوردية' : 'فتح وردية'}</button>
+    <button onclick="localStorage.noPrint=localStorage.noPrint?'':'1';render()">${localStorage.noPrint?'🖨 ✕':'🖨'}</button>
+    <button onclick="out()">خروج</button>
+  </div>`;
+}
+
+function go(t){
+  S.tab = t; S.q = '';
+  if(t==='drawer') drawerLoad();
+  if(t==='inv') invSearch();
+  if(t==='count') countLoad();
+  if(t==='transfers') transfersLoad();
+  if(t==='workers') workersLoad();
+  if(t==='live') liveLoad();
+  if(t==='month') monthLoad();
+  if(t==='analytics') analyticsLoad();
+  render();
+}
+
+const posGridHtml = () => S.items
+  .filter(i => (!S.cat || i.category_id === S.cat) && (!S.q || i.name.includes(S.q)))
+  .slice(0, 120)
+  .map(i => `<button class="it ${i.is_stock && Number(i.stock_qty)<=0?'z':''}" onclick="addItemToCart('${i.id}')">
+    <span>${e(i.name)}</span>
+    <b>${n(i.base_price)}</b>
+    ${i.is_stock ? `<small>${n(i.stock_qty)} متاح</small>` : `<small class="mut">${BUCKETS[i.bucket]||''}</small>`}
+  </button>`).join('') || '<p class="mut">لا نتائج</p>';
+
+function posV(){
+  const t = cartTotal(), rem = Math.round((t - paidSum()) * 100) / 100;
+  return `<div class="pos">
+    <div>
+      ${!S.shift ? `<div class="card" style="border-color:var(--bad)"><b>تنبيه:</b> لا توجد وردية مفتوحة حالياً. اضغط "فتح وردية" قبل البيع.</div>` : ''}
+      <div class="chips">
+        <button class="${!S.cat?'a':''}" onclick="S.cat='';render()">الكل</button>
+        ${S.cats.map(c=>`<button class="${S.cat===c.id?'a':''}" onclick="S.cat='${c.id}';render()">${e(c.name)}</button>`).join('')}
+      </div>
+      <input placeholder="بحث بالاسم أو المقاس…" value="${e(S.q)}" oninput="S.q=this.value;$('#pos_grid').innerHTML=posGridHtml()">
+      <div id="pos_grid" class="grid">${posGridHtml()}</div>
+    </div>
+    <div class="card">
+      <div class="r">
+        <b>السلة (${S.cart.length})</b>
+        <label style="display:flex;align-items:center;gap:4px;font-size:13px">
+          <input type="checkbox" ${S.isBranch?'checked':''} style="width:auto" onchange="S.isBranch=this.checked;syncDefaultPay();render()"> تحويل للوسام
+        </label>
+      </div>
+      ${S.cart.map((l, idx) => `
+        <div class="ln">
+          <div class="r"><b>${e(l.name)}</b><button class="x" onclick="S.cart.splice(${idx},1);syncDefaultPay();render()">✕</button></div>
+          <div class="r">
+            <button onclick="stepQty(${idx},-1)">−</button>
+            <span>${l.qty}</span>
+            <button onclick="stepQty(${idx},1)">+</button>
+            <input type="number" step="any" min="0" value="${l.sold_price}" onchange="S.cart[${idx}].sold_price=+this.value;syncDefaultPay();render()">
+            <b>= ${n(lineAmt(l))}</b>
+          </div>
+          ${(Number(l.sold_price) < Number(l.base_price)) ? `
+            <div class="r">
+              <select onchange="S.cart[${idx}].price_reason=this.value">
+                <option value="">سبب الخصم (أصلي ${n(l.base_price)})…</option>
+                ${REASONS.map(r=>`<option value="${e(r)}" ${l.price_reason===r?'selected':''}>${e(r)}</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+          ${l.special ? `<small class="mut">ملاحظة: ${e(l.price_reason)}</small>` : ''}
+        </div>
+      `).join('') || '<p class="mut">السلة فاضية</p>'}
+      <hr>
+      <div class="r">
+        <button onclick="addPayRow('cash')">＋ كاش</button>
+        <button onclick="addPayRow('visa')">＋ فيزا</button>
+        <button onclick="addPayRow('transfer')">＋ تحويل</button>
+      </div>
+      ${S.pays.map((p, i) => `
+        <div class="r">
+          <select onchange="S.pays[${i}].method=this.value;render()">
+            <option value="cash" ${p.method==='cash'?'selected':''}>كاش</option>
+            <option value="visa" ${p.method==='visa'?'selected':''}>فيزا</option>
+            <option value="transfer" ${p.method==='transfer'?'selected':''}>تحويل</option>
+            <option value="on_account" ${p.method==='on_account'?'selected':''}>حساب فرع</option>
+          </select>
+          ${['transfer','on_account'].includes(p.method) ? `
+            <select onchange="S.pays[${i}].transfer_account_id=this.value">
+              <option value="">اختر الحساب…</option>
+              ${S.accounts.filter(a=>p.method==='on_account'?a.kind==='branch':a.kind==='wallet').map(a=>`<option value="${a.id}" ${p.transfer_account_id===a.id?'selected':''}>${e(a.name)}</option>`).join('')}
+            </select>
+          ` : ''}
+          <input type="number" step="any" value="${p.amount}" onchange="S.pays[${i}].amount=+this.value;render()">
+          <button class="x" onclick="S.pays.splice(${i},1);render()">✕</button>
+        </div>
+      `).join('')}
+      <div class="row"><span>المتبقي:</span><b class="${Math.abs(rem)<0.01?'ok':'warn'}">${n(rem)}</b></div>
+      <button class="go" ${t>0 && Math.abs(rem)<0.01?'':'disabled'} onclick="submitInvoice()">حفظ وطباعة الفاتورة · ${n(t)}</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- Drawer & Treasury ---------- */
+async function drawerLoad(){
+  const client = initClient();
+  let q = client.from('cash_movements').select('*').order('id', {ascending:false}).limit(40);
+  if(S.shift && !mgr()) q = q.eq('shift_id', S.shift.id);
+  const {data} = await q;
+  S.drawerMoves = data || [];
+  render();
+}
+
+function drawerV(){
+  return `<div class="wrap">
+    <div class="card">
+      <h3>حركة الدرج / الخزنة</h3>
+      <div class="frm">
+        <select id="cm_box" onchange="render()">
+          <option value="drawer">الدرج (الوردية الحالية)</option>
+          ${mgr() ? `<option value="treasury">الخزنة الرئيسية</option>` : ''}
+        </select>
+        <select id="cm_dir"><option value="-1">صرف / خارج (-)</option><option value="1">وارد / داخل (+)</option></select>
+        <select id="cm_kind" onchange="S.drawerKind=this.value;render()">
+          <option value="expense" ${S.drawerKind==='expense'?'selected':''}>مصروف بند</option>
+          <option value="worker_daily" ${S.drawerKind==='worker_daily'?'selected':''}>يومية / إضافي عامل</option>
+          ${mgr() ? `
+            <option value="worker_payout" ${S.drawerKind==='worker_payout'?'selected':''}>قبض / مرتب عامل</option>
+            <option value="advance" ${S.drawerKind==='advance'?'selected':''}>سلفة عامل</option>
+            <option value="supplier" ${S.drawerKind==='supplier'?'selected':''}>مورد</option>
+            <option value="deposit_in" ${S.drawerKind==='deposit_in'?'selected':''}>إيداع / وارد</option>
+            <option value="other" ${S.drawerKind==='other'?'selected':''}>أخرى</option>
+          ` : ''}
+        </select>
+        ${S.drawerKind==='expense' ? `<select id="cm_cat"><option value="">بند المصروف…</option>${S.expCats.map(c=>`<option value="${c.id}">${e(c.name)}</option>`).join('')}</select>` : ''}
+        ${['worker_daily','worker_payout','advance'].includes(S.drawerKind) ? `
+          <select id="cm_wrk" onchange="if(S.drawerKind==='worker_daily' && this.selectedOptions[0]?.dataset.r)$('#cm_amt').value=this.selectedOptions[0].dataset.r">
+            <option value="">اختر العامل…</option>
+            ${S.workers.map(w=>`<option value="${w.id}" data-r="${w.daily_rate}">${e(w.name)} (${PAY_LABELS[w.pay_type]||w.pay_type})</option>`).join('')}
+          </select>` : ''}
+        <input id="cm_amt" type="number" step="any" placeholder="المبلغ">
+        <input id="cm_note" placeholder="البيان / ملاحظة">
+        <button class="go" onclick="saveCashMove()">تسجيل الحركة</button>
+      </div>
+    </div>
+    ${mgr() ? `<div class="card">
+      <h3>نقل بين الخزنة والدرج</h3>
+      <div class="r">
+        <select id="tr_from"><option value="treasury">من الخزنة</option><option value="drawer">من الدرج</option></select>
+        <select id="tr_to"><option value="drawer">إلى الدرج</option><option value="treasury">إلى الخزنة</option></select>
+        <input id="tr_amt" type="number" step="any" placeholder="المبلغ">
+        <input id="tr_note" placeholder="ملاحظة">
+        <button class="a" onclick="doBoxTransfer()">نقل</button>
+      </div>
+    </div>` : ''}
+    <div class="card">
+      <h3>آخر الحركات</h3>
+      ${S.drawerMoves.map(m => `<div class="row">
+        <span class="badge">${e(m.box)}</span>
+        <span>${e(EXP_KINDS[m.kind] || m.kind)} ${m.note ? '· '+e(m.note) : ''}</span>
+        <b class="${m.direction>0?'ok':'x'}">${m.direction>0?'+':'-'}${n(m.amount)}</b>
+        <small class="mut">${m.business_date||''}</small>
+        ${mgr() && !m.reversal_of && m.kind !== 'box_transfer' ? `<button onclick="revCash(${m.id})">عكس</button>` : ''}
+      </div>`).join('') || '<p class="mut">لا توجد حركات</p>'}
+    </div>
+  </div>`;
+}
+
+async function saveCashMove(){
+  const client = initClient();
+  const {error} = await client.rpc('record_cash_movement', {
+    p_box: $('#cm_box').value,
+    p_direction: Number($('#cm_dir').value),
+    p_amount: Number($('#cm_amt').value),
+    p_kind: $('#cm_kind').value,
+    p_expense_category: $('#cm_cat')?.value || null,
+    p_worker: $('#cm_wrk')?.value || null,
+    p_note: ($('#cm_note').value || '').trim() || null
+  });
+  if(error) return alert(error.message);
+  await drawerLoad();
+}
+
+async function doBoxTransfer(){
+  const client = initClient();
+  const {error} = await client.rpc('move_between_boxes', {
+    p_from: $('#tr_from').value, p_to: $('#tr_to').value,
+    p_amount: Number($('#tr_amt').value), p_note: ($('#tr_note').value || '').trim() || null
+  });
+  if(error) return alert(error.message);
+  await drawerLoad();
+}
+
+async function revCash(id){
+  const reason = prompt('سبب عكس الحركة النقدية:');
+  if(!reason) return;
+  const client = initClient();
+  const {error} = await client.rpc('reverse_cash_movement', {p_id: id, p_reason: reason});
+  if(error) return alert(error.message);
+  await drawerLoad();
+}
+
+/* ---------- Invoices: Search, Correct Line, Correct Payment, Return ---------- */
+async function invSearch(){
+  const client = initClient();
+  const {data, error} = await client.rpc('search_invoices', {
+    p_from: S.invFilter.from || today(),
+    p_to: S.invFilter.to || S.invFilter.from || today(),
+    p_text: S.invFilter.q || null
+  });
+  if(error) return alert(error.message);
+  S.invs = data || [];
+  render();
+}
+
+function invV(){
+  return `<div class="wrap">
+    <div class="card">
+      <div class="r">
+        <input type="date" value="${S.invFilter.from}" onchange="S.invFilter.from=this.value">
+        <input type="date" value="${S.invFilter.to}" onchange="S.invFilter.to=this.value">
+        <input placeholder="رقم الفاتورة أو اسم الصنف / المقاس…" value="${e(S.invFilter.q)}" oninput="S.invFilter.q=this.value">
+        <button class="a" onclick="invSearch()">بحث</button>
+      </div>
+    </div>
+    ${S.invs.map(inv => `<div class="card">
+      <div class="row">
+        <b>#${e(inv.invoice_no)}</b>
+        <span class="badge">${inv.kind==='return'?'مرتجع':'بيع'}${inv.branch?' · فرع':''}</span>
+        <span>${e(inv.cashier)} · <small class="mut">${new Date(inv.created_at).toLocaleTimeString('ar-EG')}</small></span>
+        <b>${n(inv.total)}</b>
+      </div>
+      ${(inv.lines||[]).map(l => `<div class="row">
+        <span>${e(l.name)} × ${n(l.qty)} @ ${n(l.price)}</span>
+        ${inv.kind==='sale' && Number(l.qty) > 0 && !inv.branch ? `
+          <button onclick="doCorrect('${inv.id}', ${l.line_id}, '${e(l.name)}', ${l.qty}, ${l.price})">تصحيح صنف</button>
+          <button class="warn" onclick="doReturnLine('${inv.id}', ${l.line_id}, '${e(l.name)}', ${l.qty}, ${l.price})">مرتجع</button>
+        ` : ''}
+      </div>`).join('')}
+      ${(inv.pays||[]).length ? `<div class="r" style="margin-top:6px">
+        <small class="mut">الدفع: ${(inv.pays||[]).map(p => (PM[p.method]||p.method) + (p.account_name ? ' ('+p.account_name+')' : '') + ': ' + n(p.amount)).join(' | ')}</small>
+        ${inv.kind==='sale' && !inv.branch ? `<button onclick="doCorrectPay('${inv.id}')">تصحيح طريقة دفع</button>` : ''}
+      </div>` : ''}
+    </div>`).join('') || '<div class="card"><p class="mut">لا توجد فواتير مطابقة</p></div>'}
+  </div>`;
+}
+
+async function doCorrect(invId, lineId, oldName, maxQty, oldPrice){
+  const term = prompt(`تصحيح السطر: ${oldName}\nاكتب جزءاً من اسم الصنف الصحيح:`);
+  if(!term) return;
+  const matches = S.items.filter(i => !i.special && i.name.toLowerCase().includes(term.toLowerCase()));
+  if(!matches.length) return alert('لم يتم العثور على صنف مطابق');
+  const chosen = matches.length === 1
+    ? matches[0]
+    : matches[Number(prompt('اختر الرقم:\n' + matches.map((m,idx)=>`${idx}: ${m.name} (${m.base_price})`).join('\n'), '0')) || 0];
+  if(!chosen) return;
+  const reason = prompt('سبب التصحيح (إجباري):', 'خطأ في الصنف/المقاس');
+  if(!reason) return;
+  const qty = Number(prompt(`الكمية (الحد الأقصى ${maxQty}):`, maxQty) || maxQty);
+  const client = initClient();
+  const {error} = await client.rpc('correct_invoice', {
+    p_invoice: invId, p_line: lineId, p_new_item: chosen.id,
+    p_reason: reason, p_new_price: oldPrice, p_qty: qty
+  });
+  if(error) return alert(error.message);
+  alert('تم التصحيح بنجاح');
+  await load(); await invSearch();
+}
+
+async function doCorrectPay(invId){
+  const fromM = prompt('من طريقة الدفع الحالية (cash / visa / transfer):', 'cash');
+  if(!fromM) return;
+  const wallets = S.accounts.filter(a => a.kind === 'wallet');
+  const fromAcc = fromM === 'transfer' ? (wallets[0]?.id || null) : null;
+  const toM = prompt('إلى طريقة الدفع الصحيحة (cash / visa / transfer):', 'visa');
+  if(!toM) return;
+  const toAcc = toM === 'transfer' ? (wallets[0]?.id || null) : null;
+  const amt = Number(prompt('المبلغ المراد تصحيحه:', '0'));
+  if(!amt || amt <= 0) return;
+  const reason = prompt('سبب تصحيح طريقة الدفع (إجباري):', 'تصحيح طريقة الدفع');
+  if(!reason) return;
+  const client = initClient();
+  const {error} = await client.rpc('correct_payment', {
+    p_invoice: invId, p_from: fromM, p_from_account: fromAcc,
+    p_to: toM, p_to_account: toAcc, p_amount: amt, p_reason: reason
+  });
+  if(error) return alert(error.message);
+  alert('تم تصحيح طريقة الدفع');
+  await invSearch();
+}
+
+async function doReturnLine(invId, lineId, name, maxQty, price){
+  const qty = Number(prompt(`مرتجع الصنف: ${name}\nالكمية (حد أقصى ${maxQty}):`, maxQty));
+  if(!qty || qty <= 0 || qty > maxQty) return alert('كمية غير صحيحة');
+  const note = prompt('سبب المرتجع (إجباري):');
+  if(!note) return;
+  const seqObj = nextSeq();
+  const payload = {
+    id: uuid(), device_code: 'RET', local_seq: String(seqObj.seq),
+    client_created_at: new Date().toISOString(), shift_id: S.shift?.id || null,
+    kind: 'return', reversal_of: invId, note,
+    lines: [{orig_line_id: lineId, qty}],
+    payments: [{method: 'cash', amount: Math.round(qty * price * 100)/100}]
+  };
+  const client = initClient();
+  const {error} = await client.rpc('create_invoice', {p: payload});
+  if(error) return alert(error.message);
+  alert('تم تسجيل المرتجع');
+  await load(); await invSearch();
+}
+
+/* ---------- Daily Count & Stock ---------- */
+async function countLoad(){
+  const client = initClient();
+  const {data, error} = await client.rpc('count_sheet', {p_date: today()});
+  if(error) return alert(error.message);
+  S.countRows = data || [];
+  render();
+}
+
+function countV(){
+  return `<div class="wrap"><div class="card">
+    <h3>الجرد اليومي (${today()})</h3>
+    <table class="mt"><tr><th>الصنف</th><th>مباع اليوم</th><th>رصيد السيستم</th><th>المتبقي الفعلي</th><th>الفرق</th></tr>
+      ${S.countRows.map((r, i) => `<tr>
+        <td>${e(r.item_name)}</td>
+        <td>${n(r.sold)}</td>
+        <td>${n(r.system_qty)}</td>
+        <td><input type="number" step="any" id="cnt_${i}" value="${r.counted ?? r.system_qty}" oninput="renderDiff(${i}, ${r.system_qty})"></td>
+        <td id="dif_${i}" class="${Number((r.counted ?? r.system_qty) - r.system_qty)===0?'ok':'x'}">${n(Number((r.counted ?? r.system_qty) - r.system_qty))}</td>
+      </tr>`).join('') || '<tr><td colspan="5" class="mut">لا توجد أصناف متحركة اليوم</td></tr>'}
+    </table>
+    ${S.countRows.length ? `<button class="go" onclick="submitCount()">اعتماد الجرد اليومي</button>` : ''}
+  </div></div>`;
+}
+
+function renderDiff(i, sys){
+  const val = Number($('#cnt_' + i).value || 0);
+  const el = $('#dif_' + i);
+  const d = Math.round((val - sys) * 1000) / 1000;
+  el.textContent = n(d);
+  el.className = d === 0 ? 'ok' : 'x';
+}
+
+async function submitCount(){
+  const client = initClient();
+  const counts = S.countRows.map((r, i) => ({item_id: r.item_id, qty: Number($('#cnt_' + i).value || 0)}));
+  const {data, error} = await client.rpc('submit_count', {p_date: today(), p_counts: counts});
+  if(error) return alert(error.message);
+  alert((data || []).length ? `تم الحفظ وظهرت فروق في ${data.length} صنف` : 'تم الجرد ولا توجد فروق');
+}
+
+function stockV(){
+  const list = S.items.filter(i => !S.q || i.name.includes(S.q)).slice(0, 150);
+  return `<div class="wrap">
+    <div class="card"><details><summary>＋ إضافة صنف جديد (كاوتش / بطاريات / خدمات)</summary><div class="frm">
+      <input id="nc" list="cl" placeholder="المجموعة (مثال: كاوتش 15 أو بطاريات)">
+      <datalist id="cl">${S.cats.map(c=>`<option value="${e(c.name)}">`).join('')}</datalist>
+      <input id="nn" placeholder="اسم الصنف / المقاس / الأمبير">
+      <select id="nb">${Object.entries(BUCKETS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+      <input id="np" type="number" step="any" placeholder="سعر البيع">
+      <label style="display:flex;align-items:center;gap:6px"><input id="ns" type="checkbox" checked style="width:auto"> مخزون يتتبع بالكمية</label>
+      <input id="nq" type="number" step="any" placeholder="الكمية الحالية">
+      <input id="nk" type="number" step="any" placeholder="سعر الشراء / التكلفة (اختياري)">
+      <button class="go" onclick="addNewItem()">حفظ الصنف</button>
+    </div></details></div>
+    <input placeholder="بحث في الأصناف…" value="${e(S.q)}" oninput="S.q=this.value;render()">
+    <div class="card">${list.map(i => `<div class="row">
+      <span><b>${e(i.name)}</b> <small class="mut">(${BUCKETS[i.bucket]||i.bucket})</small></span>
+      ${i.is_stock ? `<b>${n(i.stock_qty)}</b> <button onclick="setStockQty('${i.id}')">ضبط رصيد</button>` : `<small class="mut">خدمة</small>`}
+    </div>`).join('')}</div>
+  </div>`;
+}
+
+async function setStockQty(id){
+  const it = S.items.find(x => x.id === id);
+  const v = prompt(`الرصيد الفعلي للصنف: ${it.name}`, it.stock_qty);
+  if(v === null || v === '') return;
+  const r = prompt('سبب ضبط الرصيد (إجباري):', 'جرد');
+  if(!r) return;
+  const client = initClient();
+  const {error} = await client.rpc('set_stock', {p_item: id, p_new_qty: Number(v), p_reason: r});
+  if(error) return alert(error.message);
+  await load(); render();
+}
+
+async function addNewItem(){
+  const client = initClient();
+  const {error} = await client.rpc('add_item', {
+    p_category: ($('#nc').value || '').trim(),
+    p_name: ($('#nn').value || '').trim(),
+    p_bucket: $('#nb').value,
+    p_price: Number($('#np').value || 0),
+    p_is_stock: $('#ns').checked,
+    p_qty: Number($('#nq').value || 0),
+    p_cost: $('#nk').value === '' ? null : Number($('#nk').value)
+  });
+  if(error) return alert(error.message);
+  alert('تمت إضافة الصنف');
+  await load(); render();
+}
+
+/* ---------- Transfers & Branch Ledger ---------- */
+async function transfersLoad(){
+  const client = initClient();
+  const {data: bal} = await client.from('v_transfer_balance').select('*').order('name');
+  S.transfersBal = bal || [];
+  if(!S.selectedAccId && S.transfersBal.length) S.selectedAccId = S.transfersBal[0].account_id;
+  await loadTransferStmt(S.selectedAccId);
+  render();
+}
+
+async function loadTransferStmt(accId){
+  const client = initClient();
+  S.selectedAccId = accId;
+  if(!accId){ S.transferStmt = []; return; }
+  const {data} = await client.from('v_transfer_statement').select('*').eq('account_id', accId).order('business_date', {ascending:false}).limit(31);
+  S.transferStmt = data || [];
+  render();
+}
+
+function transfersV(){
+  return `<div class="wrap">
+    <div class="kp">
+      ${S.transfersBal.map(b => `<div class="card" style="cursor:pointer;border-color:${S.selectedAccId===b.account_id?'var(--pri)':'var(--bd)'}" onclick="loadTransferStmt('${b.account_id}')">
+        <small>${e(b.name)} (${b.kind==='branch'?'فرع':'محفظة/تحويل'})</small>
+        <b class="${Number(b.balance)>0?'warn':'ok'}">${n(b.balance)}</b>
+        <small class="mut">محوّل: ${n(b.charged)} · مسوّى: ${n(b.settled)}</small>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <h3>تسجيل وارد / تصفية حساب</h3>
+      <div class="r">
+        <select id="st_acc">${S.transfersBal.map(b=>`<option value="${b.account_id}" ${b.account_id===S.selectedAccId?'selected':''}>${e(b.name)} (رصيد: ${n(b.balance)})</option>`).join('')}</select>
+        <input id="st_amt" type="number" step="any" placeholder="المبلغ الواصل / المصفّى">
+        <select id="st_dest"><option value="treasury">إلى الخزنة</option><option value="drawer">إلى الدرج</option><option value="none">تسوية فقط</option></select>
+        <input id="st_note" placeholder="ملاحظة / مرجع">
+        <button class="a" onclick="doSettlement()">تأكيد التصفية</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>كشف حساب يوم بيوم</h3>
+      <table class="mt"><tr><th>التاريخ</th><th>محوّل/مستحق</th><th>وارد/تصفية</th><th>تسوية</th><th>الرصيد التراكمي</th></tr>
+        ${S.transferStmt.map(s => `<tr>
+          <td>${s.business_date}</td><td>${n(s.charged)}</td><td>${n(s.settled)}</td><td>${n(s.adjusted)}</td><td><b>${n(s.running_balance)}</b></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="mut">لا توجد حركات</td></tr>'}
+      </table>
+    </div>
+  </div>`;
+}
+
+async function doSettlement(){
+  const client = initClient();
+  const {error} = await client.rpc('record_settlement', {
+    p_account: $('#st_acc').value,
+    p_amount: Number($('#st_amt').value),
+    p_destination: $('#st_dest').value,
+    p_note: ($('#st_note').value || '').trim() || null
+  });
+  if(error) return alert(error.message);
+  alert('تم تسجيل الوارد / التصفية');
+  await transfersLoad();
+}
+
+/* ---------- Workers, Attendance, Bonus & Payroll ---------- */
+async function workersLoad(){
+  const client = initClient();
+  const mStart = S.attMonth + '-01';
+  const [allW, pay, att] = await Promise.all([
+    client.from('workers').select('*').order('name'),
+    client.from('v_payroll_month').select('*').eq('month', mStart).order('worker_name'),
+    client.from('attendance').select('*').eq('work_date', S.attDate)
+  ]);
+  S.workers = allW.data || [];
+  S.payrollRows = pay.data || [];
+  S.attendanceRows = att.data || [];
+  render();
+}
+
+function workersV(){
+  return `<div class="wrap">
+    <div class="card">
+      <h3>العمال</h3>
+      <div class="r">
+        <input id="nw_name" placeholder="اسم العامل">
+        <select id="nw_type">
+          <option value="daily">يومي</option>
+          <option value="weekly">أسبوعي</option>
+          <option value="monthly">شهري</option>
+        </select>
+        <input id="nw_rate" type="number" step="any" placeholder="الأجر">
+        <button class="a" onclick="saveWorker()">إضافة</button>
+      </div>
+      ${S.workers.map(w => `<div class="row">
+        <span><b>${e(w.name)}</b> · <span class="badge">${PAY_LABELS[w.pay_type]||w.pay_type}</span> · أجر: <b>${n(w.daily_rate)}</b></span>
+        <span class="${w.active?'ok':'x'}">${w.active?'نشط':'متوقف'}</span>
+      </div>`).join('') || '<p class="mut">لا يوجد عمال</p>'}
+    </div>
+
+    <div class="card">
+      <h3>حضور وغياب (${S.attDate})</h3>
+      <div class="r"><input type="date" value="${S.attDate}" onchange="S.attDate=this.value;workersLoad()"></div>
+      ${S.workers.filter(w=>w.active).map(w => {
+        const rec = S.attendanceRows.find(a => a.worker_id === w.id);
+        const st = rec?.status || 'present';
+        const rate = rec?.day_rate ?? (w.pay_type==='daily' ? w.daily_rate : 0);
+        const isRed = ['absent','leave'].includes(st);
+        return `<div class="row" style="${isRed?'background:rgba(239,68,68,.14);border-radius:8px;padding:7px':''}">
+          <span><b style="${isRed?'color:#fca5a5':''}">${e(w.name)}</b></span>
+          <select id="att_st_${w.id}" style="max-width:150px">
+            <option value="present" ${st==='present'?'selected':''}>حضور</option>
+            <option value="absent" ${st==='absent'?'selected':''}>غياب</option>
+            <option value="leave" ${st==='leave'?'selected':''}>إجازة</option>
+            <option value="off" ${st==='off'?'selected':''}>راحة</option>
+          </select>
+          <input id="att_rt_${w.id}" type="number" step="any" value="${rate}" style="max-width:110px">
+          <button class="a" onclick="saveAtt('${w.id}')">حفظ</button>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <h3>الرواتب والبونص (${S.attMonth})</h3>
+      <div class="r"><input type="month" value="${S.attMonth}" onchange="S.attMonth=this.value;workersLoad()"></div>
+      <table class="mt">
+        <tr><th>العامل</th><th>أيام</th><th>المستحق</th><th>بونص</th><th>مدفوع</th><th>مرحل</th><th>الصافي</th>${own()?'<th>بونص</th>':''}</tr>
+        ${S.payrollRows.map(p => `<tr>
+          <td><b>${e(p.worker_name)}</b></td>
+          <td>${n(p.days_worked)}</td>
+          <td>${n(p.earned)}</td>
+          <td>${n(p.bonus)}</td>
+          <td>${n(p.paid)}</td>
+          <td>${n(p.carry_in)}</td>
+          <td><b>${n(Number(p.carry_in) + Number(p.month_net))}</b></td>
+          ${own() ? `<td><button onclick="setBonus('${p.worker_id}', '${e(p.worker_name)}', ${p.bonus}, ${p.days_worked})">بونص</button></td>` : ''}
+        </tr>`).join('') || '<tr><td colspan="8" class="mut">لا توجد بيانات</td></tr>'}
+      </table>
+    </div>
+  </div>`;
+}
+
+async function saveWorker(){
+  const name = ($('#nw_name').value || '').trim();
+  if(!name) return alert('اكتب اسم العامل');
+  const client = initClient();
+  const {error} = await client.from('workers').insert({
+    name,
+    pay_type: $('#nw_type').value,
+    daily_rate: Number($('#nw_rate').value || 0),
+    active: true
+  });
+  if(error) return alert(error.message);
+  await workersLoad();
+}
+
+async function saveAtt(workerId){
+  const client = initClient();
+  const {error} = await client.from('attendance').upsert({
+    worker_id: workerId,
+    work_date: S.attDate,
+    status: $('#att_st_' + workerId).value,
+    day_rate: Number($('#att_rt_' + workerId).value || 0),
+    updated_by: S.me.id,
+    updated_at: new Date().toISOString()
+  }, {onConflict: 'worker_id,work_date'});
+  if(error) return alert(error.message);
+  await workersLoad();
+}
+
+async function setBonus(workerId, name, cur, daysWorked){
+  const amt = prompt(`أيام الحضور: ${daysWorked}\nبونص ${name}:`, cur || 0);
+  if(amt === null || amt === '') return;
+  const note = prompt('ملاحظة البونص:', `بونص (${daysWorked} يوم)`) || null;
+  const client = initClient();
+  const {error} = await client.from('bonuses').upsert({
+    worker_id: workerId, month: S.attMonth + '-01',
+    amount: Number(amt), note, set_by: S.me.id
+  }, {onConflict: 'worker_id,month'});
+  if(error) return alert(error.message);
+  await workersLoad();
+}
+
+/* ---------- Live, Month Closing & Analytics ---------- */
+async function liveLoad(silent = false){
+  const client = initClient();
+  const [a, b, c, t, r, s] = await Promise.all([
+    client.from('v_daily_report').select('*').eq('business_date', today()).maybeSingle(),
+    client.from('v_today_payments').select('*'),
+    client.from('v_transfer_balance').select('name,balance'),
+    client.from('v_treasury_balance').select('balance').maybeSingle(),
+    client.from('v_recent_invoices').select('*'),
+    client.from('shifts').select('shift_no,opened_at,profiles(full_name)').is('closed_at', null)
+  ]);
+  S.live = {
+    a: a.data || {}, b: b.data || [],
+    c: (c.data || []).filter(x => Number(x.balance) !== 0),
+    t: t.data?.balance ?? 0, r: r.data || [], s: s.data || []
+  };
+  if(!silent || S.tab === 'live') render();
+}
+
+function liveV(){
+  const L = S.live || {a:{}, b:[], c:[], t:0, r:[], s:[]};
+  return `<div class="wrap">
+    <div class="kp">
+      <div class="card"><small>إجمالي الوارد اليوم</small><b>${n(L.a.total_in)}</b></div>
+      <div class="card"><small>ربح الكاوتش والبطاريات (*)</small><b class="ok">${n(L.a.star_total)}</b></div>
+      <div class="card"><small>إجمالي المبيعات</small><b>${n(L.a.gross_sales)}</b></div>
+      <div class="card"><small>المصروفات واليوميات</small><b class="x">${n(Number(L.a.total_expense||0)+Number(L.a.daily_wages||0)+Number(L.a.worker_payouts||0))}</b></div>
+      <div class="card"><small>صافي اليوم</small><b>${n(L.a.net_day)}</b></div>
+      <div class="card"><small>رصيد الخزنة</small><b>${n(L.t)}</b></div>
+    </div>
+    <div class="card">
+      <h3>المدفوعات اليوم</h3>
+      ${L.b.map(x => `<div class="row"><span>${PM[x.method]||x.method} (${x.invoices})</span><b>${n(x.total)}</b></div>`).join('') || '<p class="mut">لا توجد مدفوعات اليوم</p>'}
+    </div>
+    <div class="card">
+      <h3>أرصدة التحويلات والفرع المستحقة</h3>
+      ${L.c.map(x => `<div class="row"><span>${e(x.name)}</span><b>${n(x.balance)}</b></div>`).join('') || '<p class="mut">لا توجد أرصدة مستحقة</p>'}
+    </div>
+    <div class="card">
+      <h3>ورديات مفتوحة</h3>
+      ${L.s.map(x => `<div class="row"><span>#${x.shift_no} · ${e(x.profiles?.full_name||'')}</span><small class="mut">${new Date(x.opened_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('') || '<p class="mut">لا توجد ورديات مفتوحة</p>'}
+    </div>
+    <div class="card">
+      <h3>آخر الفواتير</h3>
+      ${L.r.map(x => `<div class="row">
+        <b>#${e(x.invoice_no)}</b>
+        <span>${e(x.cashier||'')} ${x.kind==='return'?'<span class="x">مرتجع</span>':''}${x.late_sync?' ⏱':''}</span>
+        <b>${n(x.total)}</b>
+        <small class="mut">${new Date(x.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</small>
+      </div>`).join('') || '<p class="mut">لا توجد فواتير</p>'}
+    </div>
+  </div>`;
+}
+
+let M = {m: today().slice(0,7), rows: []};
+const MC = [
+  ['business_date','التاريخ'],['tires','كاوتش'],['tires_wisam','كاوتش الوسام'],
+  ['batteries','بطاريات'],['batteries_wisam','بطاريات الوسام'],['star_total','*'],
+  ['fit_install','حل وتركيب'],['scrap','خردة'],['exchange','استبدال'],['angles','زوايا'],
+  ['offer','عرض'],['total_in','إجمالي الوارد'],['rent','إيجار'],['association','جمعية'],
+  ['goods_maint','بضاعة وصيانة'],['hospitality','قهوة وضيافة'],['stationery','أدوات مكتبية'],
+  ['transport','نقل ومواصلات'],['cleaning','نظافة وملمع'],['daily_wages','يوميات'],
+  ['exp_all','إجمالي المصروف'],['net_day','الصافي'],['net_cumulative','التراكمي'],['percentage_exp','نسبة']
+];
+const mval = (r, k) => k==='exp_all' ? (Number(r.total_expense||0)+Number(r.daily_wages||0)+Number(r.worker_payouts||0)) : r[k];
+
+async function monthLoad(){
+  const client = initClient();
+  const [y, mo] = M.m.split('-');
+  const to = M.m + '-' + String(new Date(+y, +mo, 0).getDate()).padStart(2, '0');
+  const {data, error} = await client.from('v_daily_report').select('*').gte('business_date', M.m + '-01').lte('business_date', to).order('business_date');
+  if(error) alert(error.message);
+  M.rows = data || [];
+  render();
+}
+
+function monthV(){
+  const R = M.rows, cols = MC.slice(1);
+  const sum = k => R.reduce((s, r) => s + (Number(mval(r, k)) || 0), 0);
+  const N = R.length || 1;
+  return `<div class="wrap" style="max-width:none">
+    <div class="card"><div class="r">
+      <input type="month" value="${M.m}" onchange="M.m=this.value;monthLoad()">
+      ${own() ? `<button class="bad" onclick="closeMonthNow()">إقفال الشهر وتجميده</button>` : ''}
+    </div></div>
+    <div class="card" style="overflow-x:auto"><table class="mt">
+      <tr>${MC.map(c=>`<th>${c[1]}</th>`).join('')}</tr>
+      ${R.map(r=>`<tr><td>${r.business_date}</td>${cols.map(c=>`<td>${n(mval(r,c[0]))}</td>`).join('')}</tr>`).join('')}
+      <tr class="tot"><td>الإجمالي</td>${cols.map(c=>`<td>${c[0]==='net_cumulative'?n(R.at(-1)?.net_cumulative):n(sum(c[0]))}</td>`).join('')}</tr>
+      <tr><td>المتوسط</td>${cols.map(c=>`<td>${c[0]==='net_cumulative'?'':n(sum(c[0])/N)}</td>`).join('')}</tr>
+    </table></div>
+  </div>`;
+}
+
+async function closeMonthNow(){
+  if(!confirm(`إقفال وتجميد شهر ${M.m}؟`)) return;
+  const client = initClient();
+  const {error} = await client.rpc('close_month', {p_month: M.m + '-01'});
+  if(error) return alert(error.message);
+  alert('تم إقفال الشهر وتجميده');
+}
+
+async function analyticsLoad(){
+  const client = initClient();
+  const from = M.m + '-01';
+  const [y, mo] = M.m.split('-');
+  const to = M.m + '-' + String(new Date(+y, +mo, 0).getDate()).padStart(2, '0');
+  const [pr, dl, cn] = await Promise.all([
+    client.rpc('fn_item_profit', {p_from: from, p_to: to}),
+    client.from('v_dead_stock').select('*').order('frozen_value', {ascending:false}),
+    client.from('v_consumption').select('*').order('days_left', {ascending:true, nullsFirst:false})
+  ]);
+  S.analytics = {profit: pr.data || [], dead: dl.data || [], consumption: cn.data || []};
+  render();
+}
+
+function analyticsV(){
+  return `<div class="wrap">
+    <div class="card">
+      <h3>ربحية الأصناف وتصنيف ABC (${M.m})</h3>
+      <table class="mt"><tr><th>الصنف</th><th>الفئة</th><th>المباع</th><th>الإيراد</th><th>التكلفة</th><th>صافي الربح</th><th>الهامش %</th><th>ABC</th></tr>
+        ${S.analytics.profit.map(p=>`<tr>
+          <td>${e(p.item_name)}</td><td>${BUCKETS[p.item_bucket]||p.item_bucket}</td><td>${n(p.qty_sold)}</td>
+          <td>${n(p.revenue)}</td><td>${n(p.cost)}</td><td class="ok"><b>${n(p.profit)}</b></td>
+          <td>${p.margin_pct ?? '-'}%</td><td><span class="badge">${p.abc_class}</span></td>
+        </tr>`).join('') || '<tr><td colspan="8" class="mut">لا توجد مبيعات</td></tr>'}
+      </table>
+    </div>
+    <div class="card">
+      <h3>معدل الاستهلاك والنواقص (آخر 30 يوم)</h3>
+      <table class="mt"><tr><th>الصنف</th><th>الرصيد</th><th>مباع 30 يوم</th><th>متوسط يومي</th><th>أيام متبقية</th><th>نواقص؟</th></tr>
+        ${S.analytics.consumption.map(c=>`<tr>
+          <td>${e(c.name)}</td><td>${n(c.stock_qty)}</td><td>${n(c.qty_30d)}</td><td>${n(c.avg_daily)}</td>
+          <td>${c.days_left ?? '∞'}</td><td>${c.reorder ? '<span class="badge" style="color:#fca5a5">إعادة شراء</span>' : 'مناسب'}</td>
+        </tr>`).join('') || '<tr><td colspan="6" class="mut">لا توجد أصناف</td></tr>'}
+      </table>
+    </div>
+    <div class="card">
+      <h3>البضاعة الراكدة (+90 يوم)</h3>
+      <table class="mt"><tr><th>الصنف</th><th>الرصيد</th><th>آخر بيع</th><th>تكلفة الوحدة</th><th>قيمة مجمّدة</th></tr>
+        ${S.analytics.dead.map(d=>`<tr>
+          <td>${e(d.name)}</td><td>${n(d.stock_qty)}</td><td>${d.last_sold || 'لم يُبع'}</td>
+          <td>${n(d.unit_cost)}</td><td class="x"><b>${n(d.frozen_value)}</b></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="mut">لا توجد أصناف راكدة</td></tr>'}
+      </table>
+    </div>
+  </div>`;
+}
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();
+</script>
+</body>
+</html>
