@@ -140,6 +140,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#38bdf8;box-sh
   .pos,.wrap{padding:6px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card{overflow-x:auto}
+  #stock_rows .row span{flex:1 0 100%}
   .login-box{margin:16px auto}
   .cartfab{display:block;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6}
   .pos{padding-bottom:76px}
@@ -948,8 +949,26 @@ async function submitCount(){
   alert((data || []).length ? `تم الحفظ وظهرت فروق في ${data.length} صنف` : 'تم الجرد ولا توجد فروق');
 }
 
+const stockRowsHtml = () => S.items.filter(i => !S.q || i.name.includes(S.q)).slice(0, 150).map(i => `<div class="row">
+      <span><b>${e(i.name)}</b> <small class="mut">(${BUCKETS[i.bucket]||i.bucket})</small></span>
+      <small>السعر: ${n(i.base_price)}</small>
+      ${S.me.role === 'owner' && !i.special ? `<button onclick="setItemPrice('${i.id}')">تعديل السعر</button>` : ''}
+      ${i.is_stock ? `<b>${n(i.stock_qty)}</b> <button onclick="setStockQty('${i.id}')">ضبط رصيد</button>` : `<small class="mut">خدمة</small>`}
+    </div>`).join('');
+
+async function setItemPrice(id){
+  const it = S.items.find(x => x.id === id);
+  const v = prompt(`السعر الجديد لـ ${it.name}`, it.base_price);
+  if(v === null || v.trim() === '') return;
+  const price = Number(v);
+  if(!Number.isFinite(price) || price < 0) return alert('سعر غير صحيح');
+  if(!confirm(`تغيير السعر من ${n(it.base_price)} إلى ${n(price)}؟`)) return;
+  const {error} = await initClient().rpc('set_price', {p_item: id, p_price: price});
+  if(error) return alert(error.message);
+  await load(); render();
+}
+
 function stockV(){
-  const list = S.items.filter(i => !S.q || i.name.includes(S.q)).slice(0, 150);
   return `<div class="wrap">
     <div class="card"><details><summary>＋ إضافة صنف جديد (كاوتش / بطاريات / خدمات)</summary><div class="frm">
       <input id="nc" list="cl" placeholder="المجموعة (مثال: كاوتش 15 أو بطاريات)">
@@ -962,11 +981,8 @@ function stockV(){
       <input id="nk" type="number" step="any" placeholder="سعر الشراء / التكلفة (اختياري)">
       <button class="go" onclick="addNewItem()">حفظ الصنف</button>
     </div></details></div>
-    <input placeholder="بحث في الأصناف…" value="${e(S.q)}" oninput="S.q=this.value;render()">
-    <div class="card">${list.map(i => `<div class="row">
-      <span><b>${e(i.name)}</b> <small class="mut">(${BUCKETS[i.bucket]||i.bucket})</small></span>
-      ${i.is_stock ? `<b>${n(i.stock_qty)}</b> <button onclick="setStockQty('${i.id}')">ضبط رصيد</button>` : `<small class="mut">خدمة</small>`}
-    </div>`).join('')}</div>
+    <input placeholder="بحث في الأصناف…" value="${e(S.q)}" oninput="S.q=this.value;$('#stock_rows').innerHTML=stockRowsHtml()">
+    <div class="card" id="stock_rows">${stockRowsHtml()}</div>
   </div>`;
 }
 
